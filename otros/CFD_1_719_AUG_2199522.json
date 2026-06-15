@@ -1,0 +1,512 @@
+{
+  "Comprobante": {
+    "Version": "4.0",
+    "Serie": "AUG",
+    "Folio": "2199522",
+    "Fecha": "2024-09-05T11:38:35",
+    "FormaPago": "04 (Tarjeta de crédito)",
+    "MetodoPago": "PUE (Pago en una sola exhibición)",
+    "LugarExpedicion": "91190",
+    "Exportacion": "01 (No aplica)",
+    "Moneda": "MXN",
+    "SubTotal": 25005.07,
+    "Descuento": 17462.83,
+    "Total": 8542.24,
+    "TipoDeComprobante": "I (Ingreso)",
+    "NoCertificado": "00001000000509018365",
+    "Sello": "e4YsVHnfleDvQ2gZ4YFMrdX84... [Truncado para lectura]",
+    "Certificado": "MIIF9jCCA96gAwIBAgIUMDAwM... [Truncado para lectura]"
+  },
+  "Emisor": {
+    "Rfc": "CME910715UB9",
+    "Nombre": "COSTCO DE MEXICO",
+    "RegimenFiscal": "601 (General de Ley Personas Morales)"
+  },
+  "Receptor": {
+    "Rfc": "LOGJ770530MY4",
+    "Nombre": "JUAN CARLOS LOPEZ GONZALEZ",
+    "DomicilioFiscalReceptor": "68363",
+    "RegimenFiscalReceptor": "612 (Personas Físicas con Actividades Empresariales y Profesionales)",
+    "UsoCFDI": "G01 (Adquisición de mercancías)"
+  },
+  "Conceptos": [
+    {
+      "No": 1,
+      "ClaveProdServ": "50181900 (Galletas dulces/saladas)",
+      "NoIdentificacion": "0514890",
+      "Cantidad": 2.0,
+      "ClaveUnidad": "H87 (Pieza)",
+      "Unidad": "Pieza",
+      "Descripcion": "CHISPICHOCS GALLETAS 18/48 G GAVETI",
+      "ValorUnitario": 131.795,
+      "Importe": 263.59,
+      "Descuento": 180.20,
+      "ObjetoImp": "02 (Sí objeto de impuesto)",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 83.39, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 2,
+      "ClaveProdServ": "50161509 (Azúcar de caña)",
+      "NoIdentificacion": "0561547",
+      "Cantidad": 2.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "AZÚCAR ESTÁNDAR 25 KG ZULKA",
+      "ValorUnitario": 499.00,
+      "Importe": 998.00,
+      "Descuento": 698.60,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 299.40, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 3,
+      "ClaveProdServ": "50161509 (Azúcar/Estevia)",
+      "NoIdentificacion": "0586993",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "XUN (Unidad)",
+      "Unidad": "Unidad",
+      "Descripcion": "ESTEVIA SIN CALORIAS 600/1 G SVETIA",
+      "ValorUnitario": 249.00,
+      "Importe": 249.00,
+      "Descuento": 174.30,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 74.70, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 4,
+      "ClaveProdServ": "44121707 (Estuches y sets escolares)",
+      "NoIdentificacion": "0617047",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "XCS (Estuche)",
+      "Unidad": "Estuche",
+      "Descripcion": "ESTUCHE ESCOLAR 34 PIEZAS FABER CASTELL",
+      "ValorUnitario": 223.28,
+      "Importe": 223.28,
+      "Descuento": 156.30,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 66.98, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 10.71 }
+        ]
+      }
+    },
+    {
+      "No": 5,
+      "ClaveProdServ": "50131702 (Leche)",
+      "NoIdentificacion": "0637591",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "LECHE DESLACTOSADA 12/1 L KIRKLAND SIGNATURE",
+      "ValorUnitario": 295.00,
+      "Importe": 295.00,
+      "Descuento": 206.50,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 88.50, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 6,
+      "ClaveProdServ": "47131811 (Detergentes)",
+      "NoIdentificacion": "0649928",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "KGM (Kilogramo)",
+      "Unidad": "Kilogramo",
+      "Descripcion": "DETERGENTE EN POLVO 9 KG PERSIL COLOR",
+      "ValorUnitario": 297.43,
+      "Importe": 297.43,
+      "Descuento": 208.21,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 89.22, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 14.27 }
+        ]
+      }
+    },
+    {
+      "No": 7,
+      "ClaveProdServ": "50221200 (Cereales)",
+      "NoIdentificacion": "0655604",
+      "Cantidad": 9.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "CORN FLAKES 860 G KELLOGG'S",
+      "ValorUnitario": 80.5366,
+      "Importe": 724.83,
+      "Descuento": 495.50,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 229.33, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 8,
+      "ClaveProdServ": "50221200 (Cereales)",
+      "NoIdentificacion": "0655609",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "FROOT LOOPS 790 G KELLOGG'S",
+      "ValorUnitario": 141.28,
+      "Importe": 141.28,
+      "Descuento": 96.58,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 44.70, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 9,
+      "ClaveProdServ": "40101609 (Ventiladores)",
+      "NoIdentificacion": "0661727",
+      "Cantidad": 2.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "VENTILADOR DE TECHO APEX 52\" HUNTER",
+      "ValorUnitario": 3188.80,
+      "Importe": 6377.60,
+      "Descuento": 4464.32,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 1913.28, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 306.12 }
+        ]
+      }
+    },
+    {
+      "No": 10,
+      "ClaveProdServ": "56121902 (Percheros y ganchos)",
+      "NoIdentificacion": "0676300",
+      "Cantidad": 3.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "SET DE 25 GANCHOS ATERCIOPELADOS COHESION PRODUCTS",
+      "ValorUnitario": 128.46,
+      "Importe": 385.38,
+      "Descuento": 269.77,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 115.61, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 18.49 }
+        ]
+      }
+    },
+    {
+      "No": 11,
+      "ClaveProdServ": "47131618 (Trapos y jergas)",
+      "NoIdentificacion": "0678998",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "JERGAS 10 PZAS 50CM X 100CM LA MASCOTA",
+      "ValorUnitario": 128.46,
+      "Importe": 128.46,
+      "Descuento": 89.93,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 38.53, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 6.16 }
+        ]
+      }
+    },
+    {
+      "No": 12,
+      "ClaveProdServ": "40101701 (Aires acondicionados)",
+      "NoIdentificacion": "0682212",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "AC 1 TON 220V INVERTER SOLO FRIO REF R32 CARRIER",
+      "ValorUnitario": 8619.85,
+      "Importe": 8619.85,
+      "Descuento": 6033.90,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 2585.95, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 413.75 }
+        ]
+      }
+    },
+    {
+      "No": 13,
+      "ClaveProdServ": "50221200 (Barras de cereal)",
+      "NoIdentificacion": "0682525",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "BARRA DE CACAHUATE 40/35 G GREEN MOUNTAIN",
+      "ValorUnitario": 188.68,
+      "Importe": 188.68,
+      "Descuento": 128.99,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 59.69, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 14,
+      "ClaveProdServ": "50161813 (Chocolates/Golosinas)",
+      "NoIdentificacion": "0683030",
+      "Cantidad": 2.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "BARQUILLO RELLENO 35/40G MUIBON",
+      "ValorUnitario": 179.21,
+      "Importe": 358.42,
+      "Descuento": 245.02,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 113.40, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 15,
+      "ClaveProdServ": "50202301 (Agua mineral/manantial)",
+      "NoIdentificacion": "0683188",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "XBX (Caja)",
+      "Unidad": "Caja",
+      "Descripcion": "AGUA DE MANANTIAL 40/500 ML SANTA MARIA",
+      "ValorUnitario": 139.00,
+      "Importe": 139.00,
+      "Descuento": 97.30,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 41.70, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 16,
+      "ClaveProdServ": "10111301 (Accesorios para mascotas)",
+      "NoIdentificacion": "0684117",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "JUGUETE PARA GATO 1 PZ VESPER CASTILLO",
+      "ValorUnitario": 585.36,
+      "Importe": 585.36,
+      "Descuento": 409.76,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 175.60, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 28.09 }
+        ]
+      }
+    },
+    {
+      "No": 17,
+      "ClaveProdServ": "50181900 (Galletas dulces)",
+      "NoIdentificacion": "0684657",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "GALLETAS SURTIDAS 30/54.6 G / 10/38 G EMPERADOR + CHOKIS",
+      "ValorUnitario": 264.54,
+      "Importe": 264.54,
+      "Descuento": 180.84,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 83.70, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 18,
+      "ClaveProdServ": "24112000 (Bolsas/Contenedores)",
+      "NoIdentificacion": "0706493",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "CONTENEDORES CON TAPAS 3 PIEZAS IRIS",
+      "ValorUnitario": 343.98,
+      "Importe": 343.98,
+      "Descuento": 240.79,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 103.19, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 16.51 }
+        ]
+      }
+    },
+    {
+      "No": 19,
+      "ClaveProdServ": "52152002 (Vajilla/Recipientes plástico)",
+      "NoIdentificacion": "1298037",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "JUEGO DE RECIPIENTES DE PLASTICO 38 PIEZAS SNAPWARE",
+      "ValorUnitario": 516.39,
+      "Importe": 516.39,
+      "Descuento": 361.48,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 154.91, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 24.78 }
+        ]
+      }
+    },
+    {
+      "No": 20,
+      "ClaveProdServ": "50161800 (Dulces/Gomitas)",
+      "NoIdentificacion": "1489161",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "GOMITAS HECHAS CON FRUTA NATURAL 1,19KG WELCH'S",
+      "ValorUnitario": 217.12,
+      "Importe": 217.12,
+      "Descuento": 148.43,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 68.69, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 21,
+      "ClaveProdServ": "52121509 (Ropa de cama/Sábanas)",
+      "NoIdentificacion": "1746350",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "JUEGO DE SÁBANAS TAMAÑO QUEEN 6 PZ SOUTH POINT",
+      "ValorUnitario": 318.11,
+      "Importe": 318.11,
+      "Descuento": 222.68,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 95.43, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 15.26 }
+        ]
+      }
+    },
+    {
+      "No": 22,
+      "ClaveProdServ": "50221202 (Suplementos de proteínas)",
+      "NoIdentificacion": "1805975",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "SURTIDO DE BARRAS CON PROTEÍNA 600 G SIMPLY PROTEIN",
+      "ValorUnitario": 330.90,
+      "Importe": 330.90,
+      "Descuento": 226.21,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 104.69, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.0, "Importe": 0.0 }
+        ]
+      }
+    },
+    {
+      "No": 23,
+      "ClaveProdServ": "52152007 (Tazones)",
+      "NoIdentificacion": "3322000",
+      "Cantidad": 2.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "10 TAZONES 10 PIEZAS SIGNATURE HOUSEWARES",
+      "ValorUnitario": 206.05,
+      "Importe": 412.10,
+      "Descuento": 288.47,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 123.63, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 19.78 }
+        ]
+      }
+    },
+    {
+      "No": 24,
+      "ClaveProdServ": "53102305 (Pañales desechables)",
+      "NoIdentificacion": "4111111",
+      "Cantidad": 1.0,
+      "ClaveUnidad": "XPK (Paquete)",
+      "Unidad": "Paquete",
+      "Descripcion": "PAÑALES UNISEX ETAPA 1 192 PIEZAS KIRKLAND SIGNATURE",
+      "ValorUnitario": 731.91,
+      "Importe": 731.91,
+      "Descuento": 512.34,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 219.57, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 35.13 }
+        ]
+      }
+    },
+    {
+      "No": 25,
+      "ClaveProdServ": "52141537 (Freidoras de aire)",
+      "NoIdentificacion": "6232432",
+      "Cantidad": 2.0,
+      "ClaveUnidad": "H87",
+      "Unidad": "Pieza",
+      "Descripcion": "FREIDORA DE AIRE DIGITAL 7.6 L GOURMIA",
+      "ValorUnitario": 947.43,
+      "Importe": 1894.86,
+      "Descuento": 1326.41,
+      "ObjetoImp": "02",
+      "Impuestos": {
+        "Traslados": [
+          { "Base": 568.45, "Impuesto": "002 (IVA)", "TipoFactor": "Tasa", "TasaOCuota": 0.16, "Importe": 90.95 }
+        ]
+      }
+    }
+  ],
+  "ImpuestosGlobales": {
+    "TotalImpuestosTrasladados": 1000.00,
+    "Traslados": [
+      {
+        "Impuesto": "002 (IVA)",
+        "TipoFactor": "Tasa",
+        "TasaOCuota": 0.00,
+        "Base": 1291.89,
+        "Importe": 0.00
+      },
+      {
+        "Impuesto": "002 (IVA)",
+        "TipoFactor": "Tasa",
+        "TasaOCuota": 0.16,
+        "Base": 6250.35,
+        "Importe": 1000.00
+      }
+    ]
+  },
+  "TimbreFiscalDigital": {
+    "Version": "1.1",
+    "UUID": "951E93F4-3A44-4340-A38E-3A93630BB7AD",
+    "FechaTimbrado": "2024-09-05T11:38:36",
+    "RfcProvCertif": "DET080304395",
+    "NoCertificadoSAT": "00001000000705359682",
+    "SelloCFD": "e4YsVHnfleDvQ2gZ4YFMrdX... [Truncado]",
+    "SelloSAT": "LuYyw7R/F8Tr84renYQ+99I... [Truncado]"
+  }
+}
