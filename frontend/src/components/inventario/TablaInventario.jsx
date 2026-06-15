@@ -1,13 +1,18 @@
+/**
+ * Tabla principal del inventario con celdas editables inline.
+ * Muestra columnas dinámicas según la configuración del usuario.
+ * @param {Object} props
+ * @param {Object[]} props.productos - Lista de productos filtrados a renderizar.
+ * @param {Object} props.cols - Mapa de columnas visibles (ej: { folio: true, oficial: true, ... }).
+ * @param {function} props.onUpdate - Callback (id, campo, valor) para autoguardar cambios.
+ * @param {function} props.onRowClick - Callback al hacer clic en una fila (abre PanelDetalles).
+ */
 import { Lock } from 'lucide-react';
-export const TablaInventario = ({ productos, cols, onUpdate, onRowClick }) => {
-    const CeldaEditable = ({ valor, onChange, placeholder, tipo = "text", width = "w-24" }) => (
-        <input
-            type={tipo} value={valor || ''} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
-            onClick={(e) => e.stopPropagation()} // Evita que se abra el panel al editar
-            className={`bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 outline-none px-1 py-1 text-sm ${width}`}
-        />
-    );
+import { CeldaEditable } from '../ui/CeldaEditable';
+import { SelectorUbicacion } from '../ui/SelectorUbicacion';
+import { SelectorCondicion } from '../ui/SelectorCondicion';
 
+export const TablaInventario = ({ productos, cols, onUpdate, onRowClick }) => {
     return (
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
             <table className="w-full text-left whitespace-nowrap">
@@ -96,17 +101,21 @@ export const TablaInventario = ({ productos, cols, onUpdate, onRowClick }) => {
 
                             {cols.ubicacion && (
                                 <td className="p-4" onClick={(e) => e.stopPropagation()}>
-                                    <select value={p.ubicacion || ''} onChange={(e) => onUpdate(p.id, 'ubicacion', e.target.value)} className={`bg-transparent border-b border-transparent hover:border-slate-300 focus:outline-none text-sm font-medium ${!p.ubicacion ? 'text-slate-400 italic' : 'text-blue-700'}`}>
-                                        <option value="">Sin Ubicación</option><option value="Tuxtepec">Tuxtepec</option><option value="Uxpanapa">Uxpanapa</option>
-                                    </select>
+                                    <SelectorUbicacion
+                                        valor={p.ubicacion}
+                                        onChange={(v) => onUpdate(p.id, 'ubicacion', v)}
+                                        className={`border-b border-transparent hover:border-slate-300 focus:outline-none text-sm font-medium ${!p.ubicacion ? 'text-slate-400 italic' : 'text-blue-700'}`}
+                                    />
                                 </td>
                             )}
 
                             {cols.condicion && (
                                 <td className="p-4" onClick={(e) => e.stopPropagation()}>
-                                    <select value={p.condicion || 'Sin Condición'} onChange={(e) => onUpdate(p.id, 'condicion', e.target.value)} className="bg-transparent border-b border-transparent hover:border-slate-300 focus:outline-none text-slate-600 text-sm">
-                                        <option value="Nuevo">Nuevo</option><option value="Saldo">Saldo</option><option value="Incompleto">Incompleto</option><option value="Sin Condición">Sin Condición</option>
-                                    </select>
+                                    <SelectorCondicion
+                                        valor={p.condicion}
+                                        onChange={(v) => onUpdate(p.id, 'condicion', v)}
+                                        className="border-b border-transparent hover:border-slate-300 focus:outline-none text-slate-600 text-sm"
+                                    />
                                 </td>
                             )}
                         </tr>

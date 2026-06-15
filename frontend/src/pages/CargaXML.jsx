@@ -4,19 +4,18 @@ import { subirMultiplesXML } from '../api/facturas';
 import { CheckCircle, AlertCircle, AlertTriangle } from 'lucide-react'; // 🎯 Añadido AlertTriangle
 
 export default function CargaXML() {
-  const [archivosListos, setArchivosListos] = useState([]);
+
   const [estado, setEstado] = useState('esperando'); 
   const [resumen, setResumen] = useState(null);
 
   const procesarArchivos = async (archivos) => {
-    setArchivosListos(archivos);
     setEstado('cargando');
 
     try {
       const respuesta = await subirMultiplesXML(archivos);
       setResumen(respuesta);
       setEstado('exito');
-    } catch (error) {
+    } catch {
       setEstado('error');
     }
   };

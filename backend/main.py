@@ -1,8 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import facturas
-from routers import facturas
-from routers import inventario
+from routers import facturas, inventario
 
 # Inicializamos la aplicación FastAPI
 app = FastAPI(

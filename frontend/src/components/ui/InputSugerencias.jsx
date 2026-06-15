@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from 'react';
-import { Search } from 'lucide-react';
 
 export const InputSugerencias = ({
     valor,

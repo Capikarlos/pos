@@ -1,5 +1,10 @@
-// Este archivo es el único que sabe que Python existe.
-const API_URL = "http://localhost:8000/api/facturas";
+/**
+ * Capa de comunicación con el backend para el módulo de Facturas/XML.
+ * Centraliza las llamadas fetch de carga de archivos CFDI.
+ */
+import { API_BASE_URL } from "./config";
+
+const API_URL = `${API_BASE_URL}/facturas`;
 
 export const subirMultiplesXML = async (archivos) => {
     // FormData es el equivalente en código a "empaquetar" archivos en una caja para enviarlos por internet

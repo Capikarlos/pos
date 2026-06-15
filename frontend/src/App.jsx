@@ -11,7 +11,7 @@ import CargaXML from './pages/CargaXML';
 function App() {
   // SIMULACIÓN DE SESIÓN (Después lo conectaremos a tu base de datos)
   // Cambia 'Admin' por 'Cajero' o null para probar cómo el sistema te bloquea o te deja pasar.
-  const [userRole, setUserRole] = useState('Admin'); // 'Admin', 'Cajero' o null
+  const [userRole] = useState('Admin'); // 'Admin', 'Cajero' o null
 
   return (
     <Router>

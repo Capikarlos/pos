@@ -1,8 +1,14 @@
-import { useState, useEffect } from 'react'; // 🎯 Agregamos useEffect
+/**
+ * Página principal de Inventario.
+ * Orquesta la tabla, el panel lateral, los filtros y el buscador.
+ * La comunicación con el backend se delega a la capa api/inventario.js.
+ */
+import { useState, useEffect } from 'react';
 import { BuscadorGlobal } from '../components/ui/BuscadorGlobal';
 import { TablaInventario } from '../components/inventario/TablaInventario';
 import { PanelDetalles } from '../components/inventario/PanelDetalles';
 import { AlertTriangle, PackageX, Settings2, MapPinOff, Plus } from 'lucide-react';
+import { obtenerInventario, actualizarCampo as actualizarCampoAPI } from '../api/inventario';
 
 export default function Inventario() {
   const [busqueda, setBusqueda] = useState('');
@@ -18,21 +24,15 @@ export default function Inventario() {
 
   const toggleCol = (col) => setCols(prev => ({ ...prev, [col]: !prev[col] }));
 
-  // 🎯 1. Iniciamos el estado vacío
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
 
-  // 🎯 2. Extraemos los datos reales al cargar la página
+  /** Carga el inventario desde la BD al montar la página */
   useEffect(() => {
     const cargarInventario = async () => {
       try {
-        // Asegúrate de que el puerto coincida con tu FastAPI (generalmente 8000)
-        const respuesta = await fetch('http://localhost:8000/api/inventario/');
-        const json = await respuesta.json();
-
-        if (json.status === "success") {
-          setProductos(json.data);
-        }
+        const datos = await obtenerInventario();
+        setProductos(datos);
       } catch (error) {
         console.error("Error al cargar la base de datos:", error);
       } finally {
@@ -43,34 +43,30 @@ export default function Inventario() {
     cargarInventario();
   }, []);
 
-
+  /**
+   * Actualiza un campo de un producto de forma optimista y luego sincroniza con el backend.
+   * @param {number} id - ID del registro de inventario.
+   * @param {string} campo - Nombre del campo a actualizar.
+   * @param {*} valor - Nuevo valor.
+   */
   const actualizarCampo = async (id, campo, valor) => {
-    // 1. Actualización Optimista: Cambiamos la pantalla instantáneamente para que no se sienta lento
-    setProductos(productos.map(p => p.id === id ? { ...p, [campo]: valor } : p));
+    // Actualización optimista
+    setProductos(prev => prev.map(p => p.id === id ? { ...p, [campo]: valor } : p));
     if (productoSeleccionado?.id === id) {
       setProductoSeleccionado(prev => ({ ...prev, [campo]: valor }));
     }
 
-    // 2. Disparo silencioso a FastAPI (Solo si es un producto que ya existe en la BD)
-    // Usamos > 0 porque los ingresos manuales nuevos temporales tienen IDs gigantes (Date.now())
+    // Sincronización silenciosa con FastAPI (solo para productos ya persistidos en BD)
     if (id < 1000000) {
       try {
-        await fetch('http://localhost:8000/api/inventario/actualizar', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            id_inventario: id,
-            campo: campo,
-            valor: valor
-          })
-        });
-        // Opcional: Podrías poner un console.log aquí para confirmar que guardó.
+        await actualizarCampoAPI(id, campo, valor);
       } catch (error) {
         console.error("Error de conexión al autoguardar:", error);
       }
     }
   };
 
+  /** Filtra productos por búsqueda de texto y filtro activo */
   const productosFiltrados = productos.filter(p => {
     const coincide = p.nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
       (p.codigo_barras && p.codigo_barras.toLowerCase().includes(busqueda.toLowerCase())) ||
@@ -81,12 +77,13 @@ export default function Inventario() {
     return coincide;
   });
 
-  const btnClass = (activo) => `
+  /** Genera las clases CSS para los botones de filtro */
+  const claseBotonFiltro = (activo) => `
     flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-sm border
     ${activo ? 'bg-blue-50 border-blue-500 text-blue-700 shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}
   `;
 
-  // 1. Agrega esta función arriba, junto a tus otros estados:
+  /** Crea un producto temporal para ingreso manual */
   const crearIngresoManual = () => {
     const nuevoProducto = {
       id: Date.now(), folio: null, fecha_folio: new Date().toISOString().split('T')[0],
@@ -94,15 +91,16 @@ export default function Inventario() {
       unidades: 1, tasa: 0, cantidad_inicial: 0, stock: 0, descuento_compra: 0,
       precio_compra: 0, precio_venta: 0, condicion: 'Nuevo', ubicacion: '', variantes: []
     };
-    setProductos([nuevoProducto, ...productos]);
-    setProductoSeleccionado(nuevoProducto); // Abre el panel automáticamente
+    setProductos(prev => [nuevoProducto, ...prev]);
+    setProductoSeleccionado(nuevoProducto);
   };
 
+  /** Elimina un producto del inventario (con confirmación) */
   const eliminarProducto = (id) => {
     const confirmacion = window.confirm("¿Estás seguro de eliminar esta fila del inventario?");
     if (confirmacion) {
-      setProductos(productos.filter(p => p.id !== id));
-      setProductoSeleccionado(null); // Cierra el panel
+      setProductos(prev => prev.filter(p => p.id !== id));
+      setProductoSeleccionado(null);
     }
   };
 
@@ -119,14 +117,14 @@ export default function Inventario() {
               <Plus size={16} /> Nuevo Ingreso Manual
             </button>
 
-            <button className={btnClass(filtroActivo === 'todos')} onClick={() => setFiltroActivo('todos')}>Todos</button>
-            <button className={btnClass(filtroActivo === 'sin-precio')} onClick={() => setFiltroActivo('sin-precio')}>
+            <button className={claseBotonFiltro(filtroActivo === 'todos')} onClick={() => setFiltroActivo('todos')}>Todos</button>
+            <button className={claseBotonFiltro(filtroActivo === 'sin-precio')} onClick={() => setFiltroActivo('sin-precio')}>
               <AlertTriangle size={16} className={filtroActivo === 'sin-precio' ? 'text-blue-600' : 'text-yellow-500'} /> Faltan Precios
             </button>
-            <button className={btnClass(filtroActivo === 'sin-codigo')} onClick={() => setFiltroActivo('sin-codigo')}>
+            <button className={claseBotonFiltro(filtroActivo === 'sin-codigo')} onClick={() => setFiltroActivo('sin-codigo')}>
               <PackageX size={16} className={filtroActivo === 'sin-codigo' ? 'text-blue-600' : 'text-slate-400'} /> Sin Código
             </button>
-            <button className={btnClass(filtroActivo === 'sin-ubicacion')} onClick={() => setFiltroActivo('sin-ubicacion')}>
+            <button className={claseBotonFiltro(filtroActivo === 'sin-ubicacion')} onClick={() => setFiltroActivo('sin-ubicacion')}>
               <MapPinOff size={16} className={filtroActivo === 'sin-ubicacion' ? 'text-blue-600' : 'text-slate-400'} /> Sin Ubicación
             </button>
 
@@ -152,7 +150,7 @@ export default function Inventario() {
         {cargando ? (
           <div className="text-center p-10 text-slate-500 font-bold">Cargando base de datos...</div>
         ) : (
-          <TablaInventario // la tabla 
+          <TablaInventario
             productos={productosFiltrados}
             cols={cols}
             onUpdate={actualizarCampo}
@@ -163,12 +161,11 @@ export default function Inventario() {
       </div>
 
       <PanelDetalles
-      /*El Panel Lateral */
         producto={productoSeleccionado}
-        catalogo={productos} /* Aquí le pasamos la base de datos a las sugerencias */
+        catalogo={productos}
         onClose={() => setProductoSeleccionado(null)}
         onUpdate={actualizarCampo}
-        onDelete={eliminarProducto} /* Función para borrar */
+        onDelete={eliminarProducto}
       />
     </div>
   );
